@@ -1,0 +1,21 @@
+# Ignore model files
+*.pth
+*.pt
+model/
+
+# Ignore Firebase key
+firebase-service-account.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment files
+.env
+.venv
+
+# OS/editor junk
+.DS_Store
+.vscode/
