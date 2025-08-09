@@ -18,7 +18,8 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 
-const API_URL = 'http://127.0.0.1:8000/predict/';
+// const API_URL = 'http://127.0.0.1:8000/predict/';
+const API_URL = 'https://deepreveal-vit-2.onrender.com/predict/'; 
 
 // --- Reusable Components (ConfidenceChart, Footer) are the same ---
 const ConfidenceChart = ({ confidence }) => {
