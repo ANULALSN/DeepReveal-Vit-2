@@ -1,0 +1,23 @@
+# Model artifacts
+*.pth
+*.pt
+model/
+
+# Firebase credentials
+firebase-service-account.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+
+# Node / React
+node_modules/
+frontend/build/
+
+# OS / editor
+.DS_Store
+.vscode/

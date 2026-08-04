@@ -1,10 +1,11 @@
-// src/App.js
-// --- Imports and Firebase/API config are the same ---
 import React, { useState, useEffect, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Loader, UploadCloud, Image as ImageIcon, AlertCircle, LogIn, UserPlus, Home, LogOut, User, Cpu, Sun, Moon, Github } from 'lucide-react';
 import { initializeApp } from 'firebase/app';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
+
+// --- Import your new hero image ---
+import heroImage from './assets/hero.jpg';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCaCepaDwDcNOZ6Z2rxN2N_z3vbNbwqBkg",
@@ -18,10 +19,9 @@ const firebaseConfig = {
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
 
-// const API_URL = 'http://127.0.0.1:8000/predict/';
-const API_URL = 'https://deepreveal-vit-2.onrender.com/predict/'; 
+const API_URL = 'http://127.0.0.1:8000/predict/'; 
 
-// --- Reusable Components (ConfidenceChart, Footer) are the same ---
+// --- Reusable Components (ConfidenceChart, Footer) ---
 const ConfidenceChart = ({ confidence }) => {
     const fakeScore = parseFloat(confidence.FAKE) * 100;
     const realScore = parseFloat(confidence.REAL) * 100;
@@ -39,7 +39,7 @@ const Footer = () => (
 );
 
 
-// --- Page Components (AuthPageLayout, LoginPage, etc.) are the same ---
+// --- Page Components (AuthPageLayout, LoginPage, etc.) ---
 const AuthPageLayout = ({ children }) => (<div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col justify-center items-center p-4 transition-colors duration-300"><div className="max-w-md w-full mx-auto bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl">{children}</div><Footer /></div>);
 const LoginPage = ({ setPage }) => {
     const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [error, setError] = useState(''); const [loading, setLoading] = useState(false);
@@ -55,9 +55,35 @@ const Navbar = ({ user, setPage, theme, toggleTheme }) => {
     const handleLogout = async () => { await signOut(auth); };
     return (<header className="bg-white dark:bg-gray-800 shadow-md w-full transition-colors duration-300"><nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="flex items-center justify-between h-16"><div className="flex items-center cursor-pointer" onClick={() => setPage('home')}><Cpu className="h-8 w-8 text-blue-600" /><h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 ml-2">DeepReveal</h1></div><div className="flex items-center space-x-2 sm:space-x-4"><div className="hidden sm:flex items-center"><User className="h-5 w-5 text-gray-500 dark:text-gray-300 mr-2"/><span className="text-gray-700 dark:text-gray-200 font-medium">{user.email}</span></div><button onClick={toggleTheme} className="p-2 rounded-full text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}</button><button onClick={handleLogout} className="flex items-center bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600"><LogOut className="h-5 w-5 sm:mr-2"/> <span className="hidden sm:inline">Logout</span></button></div></div></nav></header>);
 };
-const HomePage = ({ user, setPage, theme, toggleTheme }) => (<div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300 flex flex-col"><Navbar user={user} setPage={setPage} theme={theme} toggleTheme={toggleTheme} /><main className="flex-grow flex items-center justify-center max-w-4xl mx-auto p-4 sm:p-8"><div className="bg-white dark:bg-gray-800 p-8 sm:p-10 rounded-2xl shadow-xl text-center"><h2 className="text-3xl sm:text-4xl font-bold text-gray-800 dark:text-gray-100">What is a Deepfake?</h2><p className="text-md sm:text-lg text-gray-600 dark:text-gray-300 mt-4 leading-relaxed">A deepfake is synthetic media where a person in an existing image or video is replaced with someone else's likeness. Leveraging powerful AI, deepfakes can produce highly realistic fraudulent content, posing significant challenges to security and trust.</p><p className="text-md sm:text-lg text-gray-600 dark:text-gray-300 mt-4 leading-relaxed">The <strong>DeepReveal V5</strong> project uses a state-of-the-art Vision Transformer (ViT) model to combat this threat by accurately detecting and explaining manipulated images.</p><button onClick={() => setPage('app')} className="mt-8 bg-blue-600 text-white font-bold py-3 px-6 sm:py-4 sm:px-8 rounded-lg text-lg sm:text-xl hover:bg-blue-700 transition-transform transform hover:scale-105">Try DeepReveal Now</button></div></main><Footer /></div>);
 
-// --- UPDATED DeepRevealApp COMPONENT ---
+const HomePage = ({ user, setPage, theme, toggleTheme }) => (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300 flex flex-col">
+        <Navbar user={user} setPage={setPage} theme={theme} toggleTheme={toggleTheme} />
+        <main className="flex-grow flex items-center justify-center max-w-4xl mx-auto p-4 sm:p-8">
+            <div className="bg-white dark:bg-gray-800 p-8 sm:p-10 rounded-2xl shadow-xl text-center">
+                
+                <img 
+                    src={heroImage} 
+                    alt="AI and deepfake technology representation" 
+                    className="w-48 h-48 mx-auto rounded-full object-cover shadow-lg mb-8" 
+                />
+
+                <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 dark:text-gray-100">What is a Deepfake?</h2>
+                <p className="text-md sm:text-lg text-gray-600 dark:text-gray-300 mt-4 leading-relaxed">
+                    A deepfake is synthetic media where a person in an existing image or video is replaced with someone else's likeness. Leveraging powerful AI, deepfakes can produce highly realistic fraudulent content, posing significant challenges to security and trust.
+                </p>
+                <p className="text-md sm:text-lg text-gray-600 dark:text-gray-300 mt-4 leading-relaxed">
+                    The <strong>DeepReveal V5</strong> project uses a state-of-the-art Vision Transformer (ViT) model to combat this threat by accurately detecting and explaining manipulated images.
+                </p>
+                <button onClick={() => setPage('app')} className="mt-8 bg-blue-600 text-white font-bold py-3 px-6 sm:py-4 sm:px-8 rounded-lg text-lg sm:text-xl hover:bg-blue-700 transition-transform transform hover:scale-105">
+                    Try DeepReveal Now
+                </button>
+            </div>
+        </main>
+        <Footer />
+    </div>
+);
+
 const DeepRevealApp = ({ user, setPage, theme, toggleTheme }) => {
     const [file, setFile] = useState(null); const [preview, setPreview] = useState(null); const [result, setResult] = useState(null); const [isLoading, setIsLoading] = useState(false); const [error, setError] = useState(null);
     const onDrop = useCallback(acceptedFiles => { if (acceptedFiles && acceptedFiles[0]) { setFile(acceptedFiles[0]); setPreview(URL.createObjectURL(acceptedFiles[0])); setResult(null); setError(null); } }, []);
@@ -81,12 +107,10 @@ const DeepRevealApp = ({ user, setPage, theme, toggleTheme }) => {
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300 flex flex-col">
             <Navbar user={user} setPage={setPage} theme={theme} toggleTheme={toggleTheme} />
-            <main className="flex-grow w-full max-w-6xl mx-auto p-4 mt-8"> {/* Increased max-width */}
+            <main className="flex-grow w-full max-w-6xl mx-auto p-4 mt-8">
                 <button onClick={() => setPage('home')} className="mb-4 flex items-center text-blue-600 dark:text-blue-400 hover:underline"><Home className="mr-2 h-5 w-5"/> Back to Home</button>
                 <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 md:p-8">
-                    {/* Main Grid */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        {/* Left Column: Upload */}
                         <div className="flex flex-col justify-between">
                             <div>
                                 <h2 className="text-2xl font-semibold text-gray-700 dark:text-gray-200 mb-4">1. Upload Image</h2>
@@ -100,15 +124,11 @@ const DeepRevealApp = ({ user, setPage, theme, toggleTheme }) => {
                                 <button onClick={handleReset} className="w-full bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-200 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500">Reset</button>
                             </div>
                         </div>
-
-                        {/* Right Column: Results */}
                         <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-6 flex flex-col items-center justify-center min-h-[400px]">
                             <h2 className="text-2xl font-semibold text-gray-700 dark:text-gray-200 mb-4 self-start">2. Analysis Result</h2>
                             {isLoading && <div className="text-center text-gray-600 dark:text-gray-300"><Loader className="w-16 h-16 animate-spin text-blue-500 mx-auto" /><p className="mt-4 text-lg">Processing...</p></div>}
                             {error && <div className="text-center text-red-600 bg-red-100 dark:bg-red-900/30 dark:text-red-400 p-4 rounded-lg"><AlertCircle className="w-12 h-12 mx-auto mb-2" /><p className="font-bold">An Error Occurred</p><p className="text-sm">{error}</p></div>}
-                            
                             {!isLoading && !error && !result && <div className="text-center text-gray-400"><ImageIcon className="w-16 h-16 mx-auto mb-4" /><p>Results will appear here.</p></div>}
-                            
                             {result && (
                                 <div className="w-full text-center">
                                     <div className={`p-4 rounded-lg text-3xl font-bold mb-4 ${result.prediction === 'FAKE' ? 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400' : 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400'}`}>
@@ -119,8 +139,6 @@ const DeepRevealApp = ({ user, setPage, theme, toggleTheme }) => {
                             )}
                         </div>
                     </div>
-                    
-                    {/* NEW: Explainability Section (below the main grid) */}
                     {result && result.prediction === 'FAKE' && (
                         <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                             <h2 className="text-2xl font-semibold text-gray-700 dark:text-gray-200 mb-4">Explainability: Where did the model look?</h2>
@@ -136,7 +154,6 @@ const DeepRevealApp = ({ user, setPage, theme, toggleTheme }) => {
                             </div>
                         </div>
                     )}
-
                 </div>
             </main>
             <Footer />
@@ -144,7 +161,6 @@ const DeepRevealApp = ({ user, setPage, theme, toggleTheme }) => {
     );
 };
 
-// --- Main App Component (Router) is the same ---
 const App = () => {
     const [page, setPage] = useState('login'); const [user, setUser] = useState(null); const [loading, setLoading] = useState(true); const [theme, setTheme] = useState(localStorage.getItem('deepreveal-theme') || 'light');
     const toggleTheme = () => { setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light'); };
